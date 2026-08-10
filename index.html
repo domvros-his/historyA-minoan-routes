@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#355f5b">
+<title>Στα Ίχνη των Μινωικών Δρόμων</title>
+<style>
+:root{
+  --ink:#263737;
+  --muted:#60706f;
+  --paper:#fffdf6;
+  --cream:#f5efe0;
+  --teal:#dceee9;
+  --teal2:#b8d8d0;
+  --teal3:#7caea4;
+  --deep:#355f5b;
+  --terracotta:#b86f4f;
+  --gold:#d6aa55;
+  --sea:#dcecf3;
+  --white:#fff;
+  --shadow:0 10px 28px rgba(40,62,60,.12);
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:linear-gradient(180deg,#eef6f2 0,#f9f5e9 42%,#fffdf6 100%);line-height:1.5}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,253,246,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(53,95,91,.16)}
+.topbar-inner{max-width:1220px;margin:auto;padding:10px 18px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-mark{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff;font-size:22px;box-shadow:var(--shadow)}
+.brand-text{min-width:0}.brand-text strong{display:block;font-size:clamp(16px,2vw,21px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand-text span{display:block;color:var(--muted);font-size:13px}
+.top-actions{display:flex;gap:8px}.icon-btn{border:1px solid #cbd9d4;background:white;border-radius:12px;padding:9px 12px;color:var(--deep);font-weight:bold}.icon-btn:hover{background:var(--teal)}
+.hero{max-width:1220px;margin:0 auto;padding:30px 18px 18px;display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch}
+.hero-card,.side-card,.panel,.mission-card{background:rgba(255,255,255,.88);border:1px solid rgba(53,95,91,.14);border-radius:var(--radius);box-shadow:var(--shadow)}
+.hero-card{padding:32px;background:linear-gradient(135deg,#fff 0,#f6f1df 56%,#dceee9 100%);position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-60px;top:-70px;background:rgba(184,111,79,.12)}
+.eyebrow{display:inline-block;padding:7px 11px;border-radius:999px;background:#fff;border:1px solid #d5e2dd;color:var(--deep);font-weight:bold;font-size:13px;letter-spacing:.02em}
+h1{font-size:clamp(34px,5vw,62px);line-height:1.02;margin:16px 0 14px;max-width:820px;color:#2f5551}.lead{font-size:clamp(17px,2.2vw,22px);max-width:820px;margin:0 0 22px}.hero-buttons{display:flex;flex-wrap:wrap;gap:10px}.primary,.secondary{border:0;border-radius:14px;padding:12px 17px;font-weight:bold}.primary{background:var(--deep);color:white}.primary:hover{filter:brightness(1.06)}.secondary{background:white;color:var(--deep);border:1px solid #bfd0cb}.secondary:hover{background:var(--teal)}
+.side-card{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:10px}.side-card h2{margin:0;font-size:22px;color:var(--deep)}.steps{display:grid;gap:9px;margin-top:4px}.step{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;background:#fbfaf5}.step b{width:31px;height:31px;border-radius:50%;background:var(--teal2);display:grid;place-items:center;color:var(--deep);flex:0 0 auto}
+main{max-width:1220px;margin:auto;padding:8px 18px 34px}.tabs{display:flex;gap:8px;overflow:auto;padding:7px 0 14px;scrollbar-width:thin}.tab{white-space:nowrap;border:1px solid #c5d6d1;background:white;color:var(--deep);font-weight:bold;padding:10px 14px;border-radius:999px}.tab.active{background:var(--deep);color:white;border-color:var(--deep)}
+.view{display:none}.view.active{display:block}.panel{padding:20px;margin-bottom:18px}.panel h2{margin:0 0 6px;font-size:clamp(24px,3vw,34px);color:var(--deep)}.panel-intro{margin:0 0 16px;color:var(--muted);font-size:16px}
+.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}.map-shell{background:#f7fbfc;border:1px solid #c6dbe1;border-radius:18px;overflow:hidden;position:relative;min-height:520px}.map-head{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;background:#fff;border-bottom:1px solid #d5e3e6}.map-head strong{color:var(--deep)}.map-note{font-size:12px;color:var(--muted);text-align:right;max-width:450px}.map-svg{display:block;width:100%;height:auto;aspect-ratio:16/10;background:var(--sea)}
+.map-stage{position:relative;width:100%;aspect-ratio:920/720;background:#cfe4ef;overflow:hidden}
+.legacy-map-frame{position:absolute;inset:0 auto auto 0;width:139.130435%;height:100%;border:0;pointer-events:none;background:#fff}
+.route-overlay{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.route-overlay .route{pointer-events:none}
+.route-overlay .city{pointer-events:auto;cursor:pointer}
+.route-overlay .city circle{fill:rgba(255,255,255,.02);stroke:rgba(53,95,91,.15);stroke-width:1.5;transition:.18s}
+.route-overlay .city:hover circle,.route-overlay .city:focus circle{fill:rgba(246,211,117,.52);stroke:#8d6717;stroke-width:3}
+.route-overlay .city.home circle{fill:rgba(184,111,79,.12);stroke:rgba(124,70,47,.35)}
+.route-overlay .city.highlight circle{fill:rgba(246,211,117,.7);stroke:#8d6717;stroke-width:3}
+.map-source-note{padding:8px 12px;background:#fffaf0;border-top:1px solid #e5dcc9;font-size:12px;color:var(--muted)}
+.land{fill:#efe3c6;stroke:#ccb98e;stroke-width:2}.island{fill:#f0e4c9;stroke:#cbb88d;stroke-width:1.7}.sea-label{fill:#7c9ba7;font-style:italic;font-size:18px}.region-label{fill:#8c795b;font-weight:bold;font-size:19px;letter-spacing:.08em}.route{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .25s;stroke-dasharray:10 8}.route.show{opacity:.88;animation:dash 16s linear infinite}@keyframes dash{to{stroke-dashoffset:-360}}
+.route.aegean{stroke:#4d8294}.route.asia{stroke:#b86f4f}.route.east{stroke:#7e7cb8}.route.egypt{stroke:#b99235}.route.all{opacity:.32}
+.city{cursor:pointer}.city circle{fill:#fff;stroke:#345e5a;stroke-width:2.2;transition:.2s}.city text{font-size:14px;fill:#263737;font-weight:bold;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.city:hover circle,.city:focus circle{r:8;fill:#f4d79a}.city.home circle{fill:#b86f4f;stroke:#7c462f}.city.home text{fill:#6c3527}.city.dim{opacity:.3}.city.highlight circle{fill:#f6d375;stroke:#8d6717;stroke-width:3}
+.map-controls{display:grid;gap:10px}.region-btn{border:1px solid #c8d6d2;background:#fff;border-radius:14px;padding:12px;text-align:left;color:var(--ink);box-shadow:0 4px 12px rgba(40,62,60,.05)}.region-btn strong{display:block;color:var(--deep);font-size:16px}.region-btn span{display:block;color:var(--muted);font-size:13px;margin-top:2px}.region-btn.active{background:var(--teal);border-color:var(--teal3)}.region-btn[data-region="aegean"].active{box-shadow:inset 5px 0 0 #4d8294}.region-btn[data-region="asia"].active{box-shadow:inset 5px 0 0 #b86f4f}.region-btn[data-region="east"].active{box-shadow:inset 5px 0 0 #7e7cb8}.region-btn[data-region="egypt"].active{box-shadow:inset 5px 0 0 #b99235}.map-info{margin-top:12px;padding:14px;border-radius:14px;background:#f7f4e9;border:1px solid #e6dcc0;min-height:88px}.map-info b{color:var(--deep)}
+.network{min-height:480px;display:grid;place-items:center;background:radial-gradient(circle at center,#fdfbf4 0,#edf6f3 65%,#e4eef1 100%);border-radius:18px;border:1px solid #d0dedb;padding:18px;overflow:hidden}.network svg{width:min(850px,100%);height:auto}.net-line{stroke:#9fb8b2;stroke-width:3}.net-hub{cursor:pointer}.net-hub circle{fill:#fff;stroke:#527d75;stroke-width:3}.net-hub.main circle{fill:#b86f4f;stroke:#7c462f}.net-hub text{font-size:18px;font-weight:bold;fill:#263737;text-anchor:middle}.net-hub:hover circle{fill:#e8f3ef}.net-hub.active circle{fill:#f3d58f}.network-detail{margin-top:14px;padding:14px;border-radius:14px;background:#fff;border:1px solid #d6e0dd}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.chip{background:var(--teal);color:#294d49;padding:6px 10px;border-radius:999px;font-weight:bold;font-size:14px}
+.mission-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px}.mission-card{padding:24px}.mission-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.progress{height:10px;background:#e6ece9;border-radius:999px;overflow:hidden;margin:15px 0 22px}.progress span{display:block;height:100%;width:0;background:var(--deep);transition:.3s}.question{font-size:clamp(22px,3vw,30px);font-weight:bold;color:#2f5551;margin-bottom:16px}.answers{display:grid;gap:10px}.answer{border:1px solid #c8d6d2;background:#fff;border-radius:14px;padding:13px 14px;text-align:left}.answer:hover{background:#f3f8f6}.answer.correct{background:#e5f4e9;border-color:#7db088}.answer.wrong{background:#f9e9e3;border-color:#d69a84}.feedback{min-height:62px;margin-top:14px;padding:12px;border-radius:14px;background:#faf7ec;display:none}.feedback.show{display:block}.mission-side{padding:20px;border-radius:18px;background:linear-gradient(160deg,#365f5b,#537f77);color:#fff;box-shadow:var(--shadow)}.mission-side h3{margin-top:0}.score-big{font-size:52px;font-weight:bold;line-height:1}.mini{font-size:14px;opacity:.9}
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:16px}.builder-box{padding:18px;border:1px solid #d3dfdc;border-radius:16px;background:#fff}.builder-box h3{margin:0 0 10px;color:var(--deep)}.choice-list{display:grid;gap:9px}.choice{border:1px solid #cddad6;background:#fafcfb;border-radius:12px;padding:11px;text-align:left}.choice.selected{background:var(--teal);border-color:var(--teal3)}.sentence{grid-column:1/-1;padding:20px;border-radius:16px;background:#f7f0df;border:1px solid #e2d4ad;font-size:20px;min-height:105px}.sentence strong{color:#704b2e}.sentence-actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}.tip{margin-top:12px;color:var(--muted);font-size:14px}
+.footer{padding:18px;text-align:center;background:#2f5551;color:#fff;font-size:14px}.footer .credit-link{color:#fff;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;margin-top:6px}
+.modal{position:fixed;inset:0;background:rgba(27,43,42,.62);display:none;align-items:center;justify-content:center;padding:18px;z-index:80}.modal.show{display:flex}.modal-card{width:min(760px,100%);max-height:88vh;overflow:auto;background:#fffdf6;border-radius:20px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.25)}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal-head h2{margin:0;color:var(--deep)}.close{width:38px;height:38px;border:0;border-radius:50%;background:#eef3f1;font-size:22px}.credits{font-size:15px}.credits h3{color:var(--deep);margin-bottom:6px}.credits ul{padding-left:22px}.license{padding:12px;border-radius:12px;background:#f3eee0;border-left:4px solid var(--gold)}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%) translateY(20px);background:#263737;color:#fff;padding:10px 15px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:90}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.map-layout,.mission-wrap{grid-template-columns:1fr}.map-controls{grid-template-columns:repeat(2,1fr)}.map-shell{min-height:0}.builder{grid-template-columns:1fr}.sentence,.sentence-actions{grid-column:auto}.brand-text span{display:none}}
+@media(max-width:600px){.hero{padding-top:18px}.hero-card{padding:22px}.top-actions .icon-btn span{display:none}.map-controls{grid-template-columns:1fr}.map-head{align-items:flex-start;flex-direction:column}.map-note{text-align:left}.panel{padding:14px}.city text{font-size:12px}.region-label{font-size:15px}.sea-label{font-size:14px}.mission-card{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">◈</div>
+      <div class="brand-text"><strong>Στα Ίχνη των Μινωικών Δρόμων</strong><span>Μινωική Κρήτη · 2000–1400 π.Χ.</span></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="resetBtn" title="Μηδενισμός προόδου">↻ <span>Αρχή</span></button>
+      <button class="icon-btn" id="infoBtn" title="Συντελεστές και άδεια">ⓘ <span>Συντελεστές</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-card">
+    <span class="eyebrow">ΙΣΤΟΡΙΑ Α΄ ΓΥΜΝΑΣΙΟΥ · ΔΙΑΔΡΑΣΤΙΚΗ ΕΞΕΡΕΥΝΗΣΗ</span>
+    <h1>Η Κρήτη δεν είναι μόνη στον χάρτη.</h1>
+    <p class="lead">Ακολούθησε τις θαλάσσιες επικοινωνίες των Μινωιτών, δες την Κρήτη ως μέρος ενός μεγάλου δικτύου και χρησιμοποίησε όσα παρατηρείς για να διατυπώσεις ένα ιστορικό συμπέρασμα.</p>
+    <div class="hero-buttons">
+      <button class="primary" data-go="mapView">Ξεκινώ από τον χάρτη</button>
+      <button class="secondary" data-go="missionView">Πηγαίνω στην αποστολή</button>
+    </div>
+  </div>
+  <aside class="side-card">
+    <h2>Τι θα κάνεις;</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><span><strong>Παρατηρώ</strong> τις διαδρομές και τους τόπους.</span></div>
+      <div class="step"><b>2</b><span><strong>Συνδέω</strong> τους τόπους σε ένα δίκτυο.</span></div>
+      <div class="step"><b>3</b><span><strong>Ελέγχω</strong> αν διάβασα σωστά τον χάρτη.</span></div>
+      <div class="step"><b>4</b><span><strong>Τεκμηριώνω</strong> ένα σύντομο συμπέρασμα.</span></div>
+    </div>
+  </aside>
+</section>
+
+<main>
+  <nav class="tabs" aria-label="Ενότητες εφαρμογής">
+    <button class="tab active" data-view="mapView">🧭 Εξερευνώ τον χάρτη</button>
+    <button class="tab" data-view="networkView">🕸️ Βλέπω το δίκτυο</button>
+    <button class="tab" data-view="missionView">🎯 Αποστολή χαρτογράφου</button>
+    <button class="tab" data-view="builderView">✍️ Από τον χάρτη σε συμπέρασμα</button>
+  </nav>
+
+  <section id="mapView" class="view active">
+    <div class="panel">
+      <h2>Εξερευνώ τις θαλάσσιες επικοινωνίες</h2>
+      <p class="panel-intro">Άνοιξε μία περιοχή κάθε φορά. Πάτησε επάνω σε έναν τόπο για να τον εντοπίσεις. Η γεωγραφική βάση είναι ο χάρτης του αρχικού μαθησιακού αντικειμένου, ενώ οι έγχρωμες διαδρομές λειτουργούν ως νέα διαδραστική σκαλωσιά ανάγνωσης.</p>
+      <div class="map-layout">
+        <div class="map-shell">
+          <div class="map-head"><strong>Μινωικές θαλάσσιες επικοινωνίες · 2000–1400 π.Χ.</strong><span class="map-note"></span></div>
+          <div class="map-stage" aria-label="Χάρτης των θαλάσσιων επικοινωνιών της Μινωικής Κρήτης">
+            <iframe id="legacyMapFrame" class="legacy-map-frame" src="original_map/index.html" title="Αρχικός εκπαιδευτικός χάρτης Μινωικών θαλάσσιων επικοινωνιών" tabindex="-1" aria-hidden="true"></iframe>
+            <svg class="route-overlay" viewBox="0 0 920 720" role="img" aria-labelledby="mapTitle mapDesc">
+              <title id="mapTitle">Χάρτης των κύριων θαλάσσιων επικοινωνιών της Μινωικής Κρήτης πάνω στη γεωγραφική βάση της αρχικής εφαρμογής</title>
+              <desc id="mapDesc">Η Κρήτη συνδέεται με το Αιγαίο, τη Μικρά Ασία, την Κύπρο, την ανατολική Μεσόγειο και την Αίγυπτο.</desc>
+              <g id="routes">
+                <path class="route aegean" d="M244 331 Q205 300 148 258 Q143 236 159 218 Q220 150 309 96"/>
+                <path class="route aegean" d="M244 331 Q205 278 159 218 Q130 210 98 210"/>
+                <path class="route asia" d="M295 341 Q330 290 347 231 Q385 205 422 189 Q480 130 532 87"/>
+                <path class="route asia" d="M295 341 Q330 305 376 283 Q360 250 347 231"/>
+                <path class="route east" d="M295 341 Q420 330 562 337 Q620 329 679 306 Q780 310 891 339"/>
+                <path class="route east" d="M562 337 Q620 350 676 378"/>
+                <path class="route egypt" d="M244 347 Q370 420 514 517"/>
+                <path class="route egypt" d="M244 347 Q345 490 484 581"/>
+              </g>
+              <g class="city home" tabindex="0" data-name="Κνωσός" data-region="Κρήτη" transform="translate(244 331)"><circle r="11"/></g>
+              <g class="city home" tabindex="0" data-name="Φαιστός" data-region="Κρήτη" transform="translate(244 347)"><circle r="11"/></g>
+              <g class="city home" tabindex="0" data-name="Μάλια" data-region="Κρήτη" transform="translate(268 338)"><circle r="11"/></g>
+              <g class="city home" tabindex="0" data-name="Ζάκρος" data-region="Κρήτη" transform="translate(295 341)"><circle r="11"/></g>
+              <g class="city" tabindex="0" data-name="Κύθηρα" data-region="Αιγαίο" transform="translate(148 258)"><circle r="10"/></g>
+              <g class="city" tabindex="0" data-name="Μήλος" data-region="Αιγαίο" transform="translate(159 218)"><circle r="10"/></g>
+              <g class="city" tabindex="0" data-name="Μυκήνες" data-region="Αιγαίο" transform="translate(159 218)"><circle r="10"/></g>
+              <g class="city" tabindex="0" data-name="Τροία" data-region="Αιγαίο / Μικρά Ασία" transform="translate(309 96)"><circle r="10"/></g>
+              <g class="city" tabindex="0" data-name="Ρόδος" data-region="Ανατολικό Αιγαίο" transform="translate(376 283)"><circle r="10"/></g>
+              <g class="city" tabindex="0" data-name="Μίλητος" data-region="Μικρά Ασία" transform="translate(347 231)"><circle r="10"/></g>
+              <g class="city" tabindex="0" data-name="Μπεϋτζέ-Σουλτάν" data-region="Μικρά Ασία" transform="translate(422 189)"><circle r="10"/></g>
+              <g class="city" tabindex="0" data-name="Χαττούσα" data-region="Χάττι / Μικρά Ασία" transform="translate(532 87)"><circle r="10"/></g>
+              <g class="city" tabindex="0" data-name="Λάπιθος" data-region="Κύπρος" transform="translate(562 337)"><circle r="10"/></g>
+              <g class="city" tabindex="0" data-name="Έγκωμη" data-region="Κύπρος" transform="translate(595 339)"><circle r="10"/></g>
+              <g class="city" tabindex="0" data-name="Ουγκαρίτ" data-region="Ανατολική Μεσόγειος" transform="translate(679 306)"><circle r="10"/></g>
+              <g class="city" tabindex="0" data-name="Βύβλος" data-region="Φοινίκη" transform="translate(676 378)"><circle r="10"/></g>
+              <g class="city" tabindex="0" data-name="Μάρι" data-region="Εγγύς Ανατολή" transform="translate(891 339)"><circle r="10"/></g>
+              <g class="city" tabindex="0" data-name="Τάνις" data-region="Αίγυπτος" transform="translate(514 517)"><circle r="10"/></g>
+              <g class="city" tabindex="0" data-name="Μέμφις" data-region="Αίγυπτος" transform="translate(484 581)"><circle r="10"/></g>
+            </svg>
+          </div>
+          <div class="map-source-note">Η γεωγραφική απεικόνιση προέρχεται από το αρχικό μαθησιακό αντικείμενο. Οι έγχρωμες διαδρομές και τα διαδραστικά σημεία αποτελούν στοιχεία της νέας εκπαιδευτικής διασκευής.</div>
+        </div>
+        <aside>
+          <div class="map-controls">
+            <button class="region-btn" data-region="aegean"><strong>Αιγαίο</strong><span>Κύθηρα · Μήλος · Μυκήνες · Εύβοια</span></button>
+            <button class="region-btn" data-region="asia"><strong>Μικρά Ασία</strong><span>Ρόδος · Μίλητος · Μπεϋτζέ-Σουλτάν · Χαττούσα</span></button>
+            <button class="region-btn" data-region="east"><strong>Κύπρος & Ανατολή</strong><span>Λάπιθος · Έγκωμη · Ουγκαρίτ · Βύβλος · Μάρι</span></button>
+            <button class="region-btn" data-region="egypt"><strong>Αίγυπτος</strong><span>Τάνις · Μέμφις</span></button>
+            <button class="secondary" id="showAll">Εμφάνιση όλων</button>
+            <button class="secondary" id="hideAll">Καθαρισμός χάρτη</button>
+          </div>
+          <div class="map-info" id="mapInfo"><b>Δοκίμασε:</b> επίλεξε μία περιοχή και ακολούθησε με το βλέμμα τη γραμμή που ξεκινά από την Κρήτη.</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="networkView" class="view">
+    <div class="panel">
+      <h2>Από τον γεωγραφικό χάρτη στο δίκτυο</h2>
+      <p class="panel-intro">Ο ίδιος χάρτης μπορεί να διαβαστεί και αλλιώς: όχι μόνο ως τόποι, αλλά ως <strong>κόμβοι και συνδέσεις</strong>. Πάτησε σε μία περιοχή.</p>
+      <div class="network">
+        <svg viewBox="0 0 800 470" role="img" aria-label="Δίκτυο θαλάσσιων επικοινωνιών με κέντρο την Κρήτη">
+          <line class="net-line" x1="400" y1="235" x2="160" y2="95"/><line class="net-line" x1="400" y1="235" x2="635" y2="95"/>
+          <line class="net-line" x1="400" y1="235" x2="660" y2="365"/><line class="net-line" x1="400" y1="235" x2="155" y2="365"/>
+          <g class="net-hub main" transform="translate(400 235)"><circle r="72"/><text y="-4">Μινωική</text><text y="22">Κρήτη</text></g>
+          <g class="net-hub" tabindex="0" data-net="aegean" transform="translate(160 95)"><circle r="60"/><text y="6">Αιγαίο</text></g>
+          <g class="net-hub" tabindex="0" data-net="asia" transform="translate(635 95)"><circle r="60"/><text y="-5">Μικρά</text><text y="20">Ασία</text></g>
+          <g class="net-hub" tabindex="0" data-net="east" transform="translate(660 365)"><circle r="66"/><text y="-5">Κύπρος &</text><text y="20">Ανατολή</text></g>
+          <g class="net-hub" tabindex="0" data-net="egypt" transform="translate(155 365)"><circle r="60"/><text y="6">Αίγυπτος</text></g>
+        </svg>
+      </div>
+      <div class="network-detail" id="networkDetail"><strong>Τι αλλάζει;</strong> Στον χάρτη βλέπεις <em>πού</em> βρίσκονται οι τόποι. Στο δίκτυο βλέπεις πιο καθαρά <em>πόσες διαφορετικές κατευθύνσεις</em> συνδέονται με την Κρήτη.</div>
+    </div>
+  </section>
+
+  <section id="missionView" class="view">
+    <div class="panel">
+      <h2>Αποστολή χαρτογράφου</h2>
+      <p class="panel-intro">Έξι μικρές ερωτήσεις. Δεν χρειάζεται αποστήθιση: χρησιμοποίησε όσα παρατήρησες στον χάρτη.</p>
+      <div class="mission-wrap">
+        <div class="mission-card">
+          <div class="mission-top"><strong id="qCount">Ερώτηση 1 από 6</strong><span id="qHint">Παρατήρησε προσεκτικά.</span></div>
+          <div class="progress"><span id="progressBar"></span></div>
+          <div class="question" id="questionText"></div>
+          <div class="answers" id="answers"></div>
+          <div class="feedback" id="feedback"></div>
+          <button class="primary" id="nextQ" style="margin-top:14px;display:none">Επόμενη</button>
+        </div>
+        <aside class="mission-side">
+          <h3>Η πρόοδός μου</h3>
+          <div class="score-big"><span id="score">0</span>/6</div>
+          <p>σωστές απαντήσεις</p>
+          <p class="mini">Στόχος δεν είναι η ταχύτητα. Κάθε λάθος είναι ευκαιρία να ξαναδιαβάσεις τον χάρτη.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="builderView" class="view">
+    <div class="panel">
+      <h2>Από την παρατήρηση στο ιστορικό συμπέρασμα</h2>
+      <p class="panel-intro">Διάλεξε πρώτα <strong>τι βλέπεις</strong> στον χάρτη και μετά <strong>τι μπορείς να συμπεράνεις</strong>. Η εφαρμογή θα ενώσει τα δύο σε μία ολοκληρωμένη ιστορική πρόταση.</p>
+      <div class="builder">
+        <div class="builder-box">
+          <h3>1. Τι παρατηρώ;</h3>
+          <div class="choice-list" id="obsList">
+            <button class="choice" data-obs="Οι διαδρομές φτάνουν σε πολλές διαφορετικές περιοχές της ανατολικής Μεσογείου">Οι διαδρομές φτάνουν σε πολλές διαφορετικές περιοχές.</button>
+            <button class="choice" data-obs="Πολλοί από τους προορισμούς βρίσκονται σε νησιά ή κοντά στις ακτές">Πολλοί προορισμοί είναι νησιά ή παράκτιοι τόποι.</button>
+            <button class="choice" data-obs="Η Κρήτη φαίνεται να συνδέεται προς περισσότερες από μία κατευθύνσεις">Η Κρήτη συνδέεται προς πολλές κατευθύνσεις.</button>
+          </div>
+        </div>
+        <div class="builder-box">
+          <h3>2. Τι συμπεραίνω;</h3>
+          <div class="choice-list" id="infList">
+            <button class="choice" data-inf="οι Μινωίτες συμμετείχαν σε ένα εκτεταμένο δίκτυο θαλάσσιων επαφών">Υπήρχε εκτεταμένο δίκτυο θαλάσσιων επαφών.</button>
+            <button class="choice" data-inf="η θάλασσα είχε σημαντικό ρόλο στην επικοινωνία της Μινωικής Κρήτης με άλλους τόπους">Η θάλασσα είχε σημαντικό ρόλο στην επικοινωνία.</button>
+            <button class="choice" data-inf="η γεωγραφική θέση της Κρήτης διευκόλυνε επαφές με διαφορετικές περιοχές">Η θέση της Κρήτης διευκόλυνε επαφές.</button>
+          </div>
+        </div>
+        <div class="sentence" id="sentence"><strong>Η πρότασή σου θα εμφανιστεί εδώ.</strong><br>Διάλεξε μία παρατήρηση και ένα συμπέρασμα.</div>
+        <div class="sentence-actions"><button class="primary" id="copySentence">Αντιγραφή πρότασης</button><button class="secondary" id="clearSentence">Νέα προσπάθεια</button></div>
+      </div>
+      <p class="tip">💡 Μικρός κανόνας ιστορικής σκέψης: <strong>πρώτα λέω τι βλέπω στο τεκμήριο και μετά τι συμπεραίνω από αυτό.</strong></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  Παναγιώτης Δόμβρος, Εκπαιδευτικός-Θεατρολόγος, Επιμορφωτής ΤΠΕ, Διευθυντής 1ου Γυμνασίου Πυλαίας
+  <br><button class="credit-link" id="creditsLink">Αρχικό μαθησιακό αντικείμενο, συντελεστές και άδεια χρήσης</button>
+</footer>
+
+<div class="modal" id="creditsModal" role="dialog" aria-modal="true" aria-labelledby="creditsTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="creditsTitle">Συντελεστές & άδεια</h2><button class="close" id="closeModal" aria-label="Κλείσιμο">×</button></div>
+    <div class="credits">
+      <h3>Αρχικό μαθησιακό αντικείμενο</h3>
+      <p><strong>«Μινωική Κρήτη: Οι εμπορικοί δρόμοι»</strong>, έκδοση 1.5 (30.08.2018), Φωτόδεντρο Μαθησιακά Αντικείμενα / ΙΤΥΕ «ΔΙΟΦΑΝΤΟΣ».</p>
+      <ul>
+        <li><strong>Χαρά Ανδρεάδου:</strong> επιλογή περιεχομένου, παιδαγωγικός-διδακτικός σχεδιασμός, προσαρμογή, επικαιροποίηση.</li>
+        <li><strong>Βασίλης Βασιλείου:</strong> παιδαγωγικός-διδακτικός σχεδιασμός, τεχνικός σχεδιασμός και υλοποίηση, προσαρμογή, επικαιροποίηση.</li>
+        <li><strong>Αντώνης Μαστραπάς:</strong> επιστημονικός υπεύθυνος για θέματα Αρχαίας Ιστορίας.</li>
+        <li><strong>Αρμόδιος Τσιβάς:</strong> συντονισμός ομάδας σχεδιασμού και ανάπτυξης, επιστημονική ευθύνη παιδαγωγικού σχεδιασμού.</li>
+      </ul>
+      <h3>Νέα εκπαιδευτική διασκευή</h3>
+      <p>Η παρούσα εφαρμογή διατηρεί τον βασικό ιστορικό πυρήνα, τους τόπους και τη γεωγραφική απεικόνιση του αρχικού αντικειμένου, αλλά έχει επανασχεδιαστεί ως νέα, responsive εφαρμογή για μαθητές/μαθήτριες Α΄ Γυμνασίου. Πάνω στον αρχικό χάρτη προστέθηκαν νέα θεματικά φίλτρα και διαδραστικά επίπεδα, καθώς και προβολή «δικτύου», αποστολή κατανόησης χάρτη, άμεση ανατροφοδότηση και δραστηριότητα μετάβασης από την παρατήρηση σε τεκμηριωμένο ιστορικό συμπέρασμα.</p>
+      <p><strong>Νέα διασκευή, παιδαγωγικός επανασχεδιασμός και ανάπτυξη εφαρμογής:</strong> Παναγιώτης Δόμβρος.</p>
+      <div class="license"><strong>Άδεια:</strong> Το αρχικό αντικείμενο διατίθεται με CC BY-NC-SA 4.0. Η παρούσα παράγωγη διασκευή διατίθεται με την ίδια άδεια: αναφορά δημιουργών, μη εμπορική χρήση και παρόμοια διανομή.</div>
+      <p style="font-size:13px;color:#64716f">Σημείωση: η νέα έκδοση επαναχρησιμοποιεί τη γεωγραφική βάση του αρχικού χάρτη. Οι έγχρωμες γραμμές που προστίθενται από τη νέα εφαρμογή λειτουργούν ως εκπαιδευτική απεικόνιση των κύριων συνδέσεων και δεν πρέπει να διαβάζονται ως ακριβείς ναυτικές πορείες.</p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const legacyFrame=document.getElementById('legacyMapFrame');
+function prepareLegacyMap(attempt=0){
+  if(!legacyFrame) return;
+  try{
+    const w=legacyFrame.contentWindow;
+    const root=w && w.exportRoot;
+    if(root){
+      if(root.startMc) root.startMc.visible=false;
+      if(root.startbackMc) root.startbackMc.visible=false;
+      if(root.mc1 && root.mc1.gotoAndStop) root.mc1.gotoAndStop(0);
+      return;
+    }
+  }catch(e){}
+  if(attempt<20) setTimeout(()=>prepareLegacyMap(attempt+1),200);
+}
+if(legacyFrame) legacyFrame.addEventListener('load',()=>setTimeout(()=>prepareLegacyMap(),80));
+const views=[...document.querySelectorAll('.view')];
+const tabs=[...document.querySelectorAll('.tab')];
+function openView(id){
+  views.forEach(v=>v.classList.toggle('active',v.id===id));
+  tabs.forEach(t=>t.classList.toggle('active',t.dataset.view===id));
+  const target=document.getElementById(id); if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+  localStorage.setItem('minoanLastView',id);
+}
+tabs.forEach(t=>t.addEventListener('click',()=>openView(t.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>openView(b.dataset.go)));
+
+const regionMap={
+ aegean:{label:'Αιγαίο',places:['Κύθηρα','Μήλος','Μυκήνες','Εύβοια','Τροία']},
+ asia:{label:'Μικρά Ασία',places:['Ρόδος','Μίλητος','Μπεϋτζέ-Σουλτάν','Χαττούσα']},
+ east:{label:'Κύπρος & Ανατολή',places:['Λάπιθος','Έγκωμη','Ουγκαρίτ','Βύβλος','Μάρι']},
+ egypt:{label:'Αίγυπτος',places:['Τάνις','Μέμφις']}
+};
+const routeEls=[...document.querySelectorAll('.route')];
+const regionBtns=[...document.querySelectorAll('.region-btn[data-region]')];
+const cityEls=[...document.querySelectorAll('.city')];
+function setRegion(region){
+ routeEls.forEach(r=>r.classList.toggle('show',r.classList.contains(region)));
+ regionBtns.forEach(b=>b.classList.toggle('active',b.dataset.region===region));
+ const names=regionMap[region].places;
+ cityEls.forEach(c=>c.classList.toggle('dim',!c.classList.contains('home')&&!names.includes(c.dataset.name)));
+ document.getElementById('mapInfo').innerHTML=`<b>${regionMap[region].label}:</b> ${names.join(' · ')}<br><span style="font-size:13px;color:#60706f">Ακολούθησε τη διαδρομή από την Κρήτη προς τους επιλεγμένους τόπους.</span>`;
+ localStorage.setItem('minoanRegion',region);
+}
+regionBtns.forEach(b=>b.addEventListener('click',()=>setRegion(b.dataset.region)));
+document.getElementById('showAll').addEventListener('click',()=>{
+ routeEls.forEach(r=>r.classList.add('show')); regionBtns.forEach(b=>b.classList.add('active')); cityEls.forEach(c=>c.classList.remove('dim'));
+ document.getElementById('mapInfo').innerHTML='<b>Όλο το δίκτυο:</b> Παρατήρησε πόσες διαφορετικές κατευθύνσεις συνδέονται με την Κρήτη.';
+ localStorage.setItem('minoanRegion','all');
+});
+document.getElementById('hideAll').addEventListener('click',()=>{
+ routeEls.forEach(r=>r.classList.remove('show')); regionBtns.forEach(b=>b.classList.remove('active')); cityEls.forEach(c=>c.classList.remove('dim'));
+ document.getElementById('mapInfo').innerHTML='<b>Ο χάρτης καθάρισε.</b> Επίλεξε μία περιοχή για να ξεκινήσεις ξανά.';
+ localStorage.removeItem('minoanRegion');
+});
+function cityInfo(c){
+ cityEls.forEach(x=>x.classList.remove('highlight')); c.classList.add('highlight');
+ document.getElementById('mapInfo').innerHTML=`<b>${c.dataset.name}</b><br>Περιοχή: ${c.dataset.region}`;
+}
+cityEls.forEach(c=>{c.addEventListener('click',()=>cityInfo(c));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cityInfo(c)}})});
+
+const netHubs=[...document.querySelectorAll('.net-hub[data-net]')];
+function showNetwork(key){
+ netHubs.forEach(h=>h.classList.toggle('active',h.dataset.net===key));
+ const r=regionMap[key];
+ document.getElementById('networkDetail').innerHTML=`<strong>${r.label}</strong><div class="chips">${r.places.map(p=>`<span class="chip">${p}</span>`).join('')}</div><p style="margin:10px 0 0">Σκέψου: το δίκτυο δεν δείχνει μόνο απόσταση· δείχνει ότι η Κρήτη συνδεόταν με περισσότερες από μία γεωγραφικές ζώνες.</p>`;
+}
+netHubs.forEach(h=>{h.addEventListener('click',()=>showNetwork(h.dataset.net));h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showNetwork(h.dataset.net)}})});
+
+const questions=[
+ {q:'Ποιος τόπος λειτουργεί ως αφετηρία των διαδρομών στην εφαρμογή;',a:['Κύπρος','Κρήτη','Αίγυπτος','Τροία'],c:1,f:'Σωστά. Ο χάρτης οργανώνεται γύρω από τη Μινωική Κρήτη.'},
+ {q:'Ποιο από τα παρακάτω ονόματα βρίσκεται στην Αίγυπτο;',a:['Μέμφις','Μίλητος','Έγκωμη','Μήλος'],c:0,f:'Σωστά. Η Μέμφις εμφανίζεται στην περιοχή της Αιγύπτου.'},
+ {q:'Ποιο νησί εμφανίζεται ανατολικά της Κρήτης και συνδέεται με το δίκτυο;',a:['Εύβοια','Κύπρος','Κύθηρα','Μήλος'],c:1,f:'Σωστά. Η Κύπρος βρίσκεται ανατολικά της Κρήτης και περιλαμβάνει τόπους όπως η Λάπιθος και η Έγκωμη.'},
+ {q:'Ποιος από τους παρακάτω τόπους βρίσκεται επάνω στην Κρήτη;',a:['Κνωσός','Βύβλος','Τάνις','Χαττούσα'],c:0,f:'Σωστά. Η Κνωσός είναι ένας από τους μινωικούς τόπους που σημειώνονται στην Κρήτη.'},
+ {q:'Σε πόσες μεγάλες κατευθύνσεις ομαδοποιεί η εφαρμογή τις επικοινωνίες;',a:['Δύο','Τρεις','Τέσσερις','Έξι'],c:2,f:'Σωστά. Για να διαβάζεται ευκολότερα ο χάρτης, οι συνδέσεις ομαδοποιούνται σε τέσσερις μεγάλες γεωγραφικές κατευθύνσεις.'},
+ {q:'Ποιο συμπέρασμα υποστηρίζεται καλύτερα από τη μεγάλη γεωγραφική διασπορά των διαδρομών;',a:['Η Κρήτη ήταν απομονωμένη','Οι Μινωίτες είχαν θαλάσσιες επαφές με πολλές περιοχές','Όλες οι διαδρομές είχαν το ίδιο μήκος','Οι Μινωίτες ταξίδευαν μόνο προς την Αίγυπτο'],c:1,f:'Σωστά. Ο χάρτης τεκμηριώνει μεγάλη γεωγραφική έκταση επαφών· δεν μας επιτρέπει όμως να συμπεράνουμε ακριβείς αποστάσεις ή συχνότητα ταξιδιών.'}
+];
+let qi=Number(localStorage.getItem('minoanQi')||0);let score=Number(localStorage.getItem('minoanScore')||0);let answered=false;
+function renderQuestion(){
+ if(qi>=questions.length){renderFinish();return}
+ answered=false;const q=questions[qi];
+ document.getElementById('qCount').textContent=`Ερώτηση ${qi+1} από ${questions.length}`;
+ document.getElementById('progressBar').style.width=`${(qi/questions.length)*100}%`;
+ document.getElementById('questionText').textContent=q.q;
+ document.getElementById('score').textContent=score;
+ document.getElementById('feedback').className='feedback';document.getElementById('feedback').textContent='';
+ document.getElementById('nextQ').style.display='none';
+ const box=document.getElementById('answers');box.innerHTML='';
+ q.a.forEach((txt,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=txt;b.addEventListener('click',()=>answerQuestion(i,b));box.appendChild(b)});
+}
+function answerQuestion(i,btn){
+ if(answered)return;answered=true;const q=questions[qi];const buttons=[...document.querySelectorAll('.answer')];
+ buttons[q.c].classList.add('correct');
+ const fb=document.getElementById('feedback');
+ if(i===q.c){score++;btn.classList.add('correct');fb.innerHTML=`✅ ${q.f}`}
+ else{btn.classList.add('wrong');fb.innerHTML=`↪ Όχι αυτή τη φορά. ${q.f}`}
+ fb.classList.add('show');document.getElementById('score').textContent=score;document.getElementById('nextQ').style.display='inline-block';
+ localStorage.setItem('minoanScore',score);
+}
+document.getElementById('nextQ').addEventListener('click',()=>{qi++;localStorage.setItem('minoanQi',qi);renderQuestion()});
+function renderFinish(){
+ document.getElementById('qCount').textContent='Η αποστολή ολοκληρώθηκε';document.getElementById('progressBar').style.width='100%';document.getElementById('score').textContent=score;
+ document.getElementById('questionText').innerHTML=score>=5?'Μπράβο! Διάβασες τον χάρτη με προσοχή.':'Ολοκλήρωσες την αποστολή. Μπορείς να επιστρέψεις στον χάρτη και να δοκιμάσεις ξανά.';
+ document.getElementById('answers').innerHTML=`<button class="secondary" id="restartQuiz">Ξανά από την αρχή</button>`;document.getElementById('feedback').className='feedback';document.getElementById('nextQ').style.display='none';
+ document.getElementById('restartQuiz').addEventListener('click',()=>{qi=0;score=0;localStorage.removeItem('minoanQi');localStorage.removeItem('minoanScore');renderQuestion()});
+}
+renderQuestion();
+
+let obs='',inf='';
+function updateSentence(){const box=document.getElementById('sentence');if(obs&&inf){box.innerHTML=`<strong>Παρατηρώ ότι</strong> ${obs.toLowerCase()}. <strong>Από αυτό μπορώ να συμπεράνω ότι</strong> ${inf}.`;localStorage.setItem('minoanSentence',box.textContent)}else{box.innerHTML='<strong>Η πρότασή σου θα εμφανιστεί εδώ.</strong><br>Διάλεξε μία παρατήρηση και ένα συμπέρασμα.'}}
+document.querySelectorAll('[data-obs]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-obs]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');obs=b.dataset.obs;updateSentence()}));
+document.querySelectorAll('[data-inf]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-inf]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');inf=b.dataset.inf;updateSentence()}));
+document.getElementById('clearSentence').addEventListener('click',()=>{obs='';inf='';document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));localStorage.removeItem('minoanSentence');updateSentence()});
+document.getElementById('copySentence').addEventListener('click',async()=>{const text=document.getElementById('sentence').innerText;if(!obs||!inf){toast('Διάλεξε πρώτα και τα δύο μέρη.');return}try{await navigator.clipboard.writeText(text);toast('Η πρόταση αντιγράφηκε.')}catch(e){toast('Επίλεξε την πρόταση και αντέγραψέ την χειροκίνητα.')}});
+
+const modal=document.getElementById('creditsModal');
+function openModal(){modal.classList.add('show');document.getElementById('closeModal').focus()}
+function closeModal(){modal.classList.remove('show')}
+document.getElementById('infoBtn').addEventListener('click',openModal);document.getElementById('creditsLink').addEventListener('click',openModal);document.getElementById('closeModal').addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1900)}
+document.getElementById('resetBtn').addEventListener('click',()=>{localStorage.removeItem('minoanQi');localStorage.removeItem('minoanScore');localStorage.removeItem('minoanRegion');localStorage.removeItem('minoanSentence');localStorage.removeItem('minoanLastView');qi=0;score=0;renderQuestion();document.getElementById('hideAll').click();obs='';inf='';document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));updateSentence();openView('mapView');toast('Η εφαρμογή ξεκίνησε από την αρχή.')});
+
+// Κάθε νέα φόρτωση ξεκινά με καθαρό χάρτη, χωρίς ενεργές διαδρομές.
+localStorage.removeItem('minoanRegion');
+routeEls.forEach(r=>r.classList.remove('show'));
+regionBtns.forEach(b=>b.classList.remove('active'));
+cityEls.forEach(c=>c.classList.remove('dim'));
+document.getElementById('mapInfo').innerHTML='<b>Ξεκίνα από τον καθαρό χάρτη.</b> Επίλεξε μία περιοχή για να εμφανιστούν οι αντίστοιχες διαδρομές.';
+const savedView=localStorage.getItem('minoanLastView');if(savedView&&document.getElementById(savedView))openView(savedView);
+</script>
+</body>
+</html>
